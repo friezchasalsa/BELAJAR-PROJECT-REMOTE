@@ -58,6 +58,30 @@ body {
   border-color: #0d6efd;
 }
 
+/* About - Naive Bayes */
+#about .nb-card {
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+#about .nb-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 1rem 2rem rgba(0, 0, 0, .12) !important;
+}
+
+#about .nb-progress {
+  height: 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #about .nb-card {
+    transition: none;
+  }
+
+  #about .nb-card:hover {
+    transform: none;
+  }
+}
+
 /* Footer */
 .footer .copyright a {
   color: #ee5050;

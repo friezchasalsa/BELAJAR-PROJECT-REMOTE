@@ -141,7 +141,7 @@
             </div>
         </div>
 
-                <!-- About -->
+                       <!-- About -->
         <div id="about" class="container text-center py-5">
             <div class="row">
                 <div class="col-lg-8 mx-auto">
@@ -188,7 +188,6 @@
                 </div>
             </div>
 
-
             <!-- Konsep utama -->
             <div class="row pt-4">
                 <div class="col-lg-8 mx-auto">
@@ -224,6 +223,7 @@
                     </div>
                 </div>
             </div>
+
             <!-- Simulasi interaktif -->
             <div class="row pt-4">
                 <div class="col-lg-8 mx-auto">
@@ -245,12 +245,12 @@
                                 <button type="button" class="btn btn-outline-primary rounded-pill m-1" data-w="jadwal">jadwal</button>
                                 <button type="button" class="btn btn-outline-primary rounded-pill m-1" data-w="tugas">tugas</button>
                                 <button type="button" class="btn btn-outline-primary rounded-pill m-1" data-w="proposal">proposal</button>
-                                <button type="button" class="btn btn-outline-primary rounded-pill m-1" data-w="proposal">harga</button>
+                                <button type="button" class="btn btn-outline-primary rounded-pill m-1" data-w="harga">harga</button>
                             </div>
                             <div class="d-flex justify-content-between fw-semibold mb-1"><span>Spam</span><span id="nbSpamPct">40%</span></div>
-                            <div class="progress mb-3" style="height:24px"><div id="nbSpam" class="progress-bar bg-danger" style="width:40%"></div></div>
+                            <div class="progress mb-3 nb-progress"><div id="nbSpam" class="progress-bar bg-danger nb-bar-spam"></div></div>
                             <div class="d-flex justify-content-between fw-semibold mb-1"><span>Normal</span><span id="nbHamPct">60%</span></div>
-                            <div class="progress mb-4" style="height:24px"><div id="nbHam" class="progress-bar bg-primary" style="width:60%"></div></div>
+                            <div class="progress mb-4 nb-progress"><div id="nbHam" class="progress-bar bg-primary nb-bar-ham"></div></div>
                             <div class="d-flex flex-wrap align-items-center gap-3">
                                 <span id="nbVerdict" class="badge rounded-pill fs-6 px-3 py-2 text-bg-secondary">Pilih kata untuk memulai</span>
                                 <button type="button" id="nbReset" class="btn btn-sm btn-outline-secondary rounded-pill ms-auto">Reset</button>
@@ -260,20 +260,14 @@
                     </div>
                 </div>
             </div>
-
         </div>
 
-        
-        <style>
-            #about .nb-card { transition: transform .25s ease, box-shadow .25s ease; }
-            #about .nb-card:hover { transform: translateY(-6px); box-shadow: 0 1rem 2rem rgba(0,0,0,.12) !important; }
-            @media (prefers-reduced-motion: reduce) { #about .nb-card { transition: none; } #about .nb-card:hover { transform: none; } }
-        </style>
         <script>
             (function () {
                 // Peluang tiap kata: [P(kata|Spam), P(kata|Normal)]
                 var W = { gratis: [.60, .05], menang: [.50, .04], klik: [.45, .10], transfer: [.40, .08],
-                          rapat: [.03, .45], jadwal: [.05, .40], tugas: [.04, .50], proposal: [.08, .35] };
+                          rapat: [.03, .45], jadwal: [.05, .40], tugas: [.04, .50], proposal: [.08, .35],
+                          harga: [.30, .15] };
                 var PS = .4, PH = .6, sel = [];
                 var $ = function (id) { return document.getElementById(id); };
 
@@ -289,7 +283,7 @@
                     if (!sel.length) {
                         v.className = 'badge rounded-pill fs-6 px-3 py-2 text-bg-secondary';
                         v.textContent = 'Pilih kata untuk memulai';
-                        $('nbCalc').textContent = 'Prior: P(Spam) = 0.40 dan P(Normal) = 0.60. Data contoh dibuat sederhana untuk simulasi.';
+                        $('nbCalc').textContent = 'Prior: P(Spam) = 0.40 dan P(Normal) = 0.60.';
                         return;
                     }
                     var spam = p >= 50;
