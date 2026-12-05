@@ -1,0 +1,46 @@
+#team.gx-tm {
+    --gx-tm-nav: 64px;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    overflow: clip;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding-top: calc(var(--gx-tm-nav) + 24px);
+    padding-bottom: 40px;
+    scroll-margin-top: 0;
+}
+#team.gx-tm > .container {
+    position: relative;
+    width: 100%;
+}
+#team.gx-tm > .container::before,
+#team.gx-tm > .container::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 60vmax;
+    height: 60vmax;
+    border-radius: 50%;
+    pointer-events: none;
+}
+#team.gx-tm > .container::before {
+    left: calc(50% - 60vw);
+    top: -25%;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--gx-blue) 24%, transparent), transparent);
+    animation: gx-drift-a 26s ease-in-out infinite alternate;   /* keyframes dari gx-home.css */
+}
+#team.gx-tm > .container::after {
+    right: calc(50% - 60vw);
+    bottom: -30%;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--gx-violet) 26%, transparent), transparent);
+    animation: gx-drift-b 32s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #team.gx-tm > .container::before,
+    #team.gx-tm > .container::after { animation: none; }
+}

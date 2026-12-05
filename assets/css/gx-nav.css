@@ -1,0 +1,82 @@
+.gx-goo .gx-blob i { display: none !important; }
+
+.gx-goo .gx-blob {
+    background-color: #151a66;
+    background-image:
+        radial-gradient(circle at 50% 50%, rgba(56, 225, 255, .62) 0, rgba(56, 225, 255, 0) 55%),
+        radial-gradient(circle at 50% 50%, rgba(178, 92, 255, .70) 0, rgba(178, 92, 255, 0) 55%),
+        radial-gradient(circle at 50% 50%, rgba(60, 110, 255, .85) 0, rgba(60, 110, 255, 0) 60%),
+        linear-gradient(135deg, #1a2390, #3b2aa6);
+    background-size: 230% 230%, 250% 250%, 280% 280%, 100% 100%;
+    background-repeat: no-repeat;
+    background-position: 0% 20%, 100% 80%, 40% 50%, 0 0;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .24), inset 0 0 14px rgba(124, 92, 255, .35);
+    animation: gx-nav-flow 9s ease-in-out infinite alternate;
+}
+
+@keyframes gx-nav-flow {
+    0%   { background-position: 0% 20%,   100% 80%, 40% 50%, 0 0; }
+    50%  { background-position: 60% 90%,  30% 10%,  90% 20%, 0 0; }
+    100% { background-position: 100% 30%, 0% 70%,   10% 90%, 0 0; }
+}
+
+.gx-goo .gx-blob::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(1.2px 1.2px at 8px 9px,  #fff 55%, transparent 100%),
+        radial-gradient(1px 1px at 30px 27px,    #dfe8ff 55%, transparent 100%),
+        radial-gradient(1.4px 1.4px at 50px 14px, #fff 55%, transparent 100%),
+        radial-gradient(.9px .9px at 18px 34px,  #cfe0ff 55%, transparent 100%),
+        radial-gradient(.8px .8px at 6px 6px,    rgba(255, 255, 255, .8) 55%, transparent 100%),
+        radial-gradient(.8px .8px at 28px 21px,  rgba(190, 215, 255, .8) 55%, transparent 100%),
+        radial-gradient(.7px .7px at 37px 4px,   rgba(255, 255, 255, .7) 55%, transparent 100%);
+    background-size:
+        64px 40px, 64px 40px, 64px 40px, 64px 40px,
+        43px 31px, 43px 31px, 43px 31px;
+    background-repeat: repeat;
+    animation:
+        gx-nav-drift 14s linear infinite,
+        gx-nav-twinkle 3.2s ease-in-out infinite alternate;
+}
+@keyframes gx-nav-drift {
+    from { background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0; }
+    to   { background-position: -128px 0, -128px 0, -128px 0, -128px 0, -43px 0, -43px 0, -43px 0; }
+}
+@keyframes gx-nav-twinkle {
+    from { opacity: .55; }
+    to   { opacity: 1; }
+}
+.gx-goo .gx-blob::after {
+    content: "";
+    position: absolute;
+    top: -2px;
+    left: 0;
+    width: 30px;
+    height: 1.5px;
+    border-radius: 2px;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0), #fff);
+    box-shadow: 0 0 6px rgba(190, 225, 255, .9);
+    transform: translate(-40px, 0) rotate(28deg);
+    animation: gx-nav-meteor 7s linear infinite 1.4s;
+}
+@keyframes gx-nav-meteor {
+    0%, 70% { opacity: 0; transform: translate(-40px, 0) rotate(28deg); }
+    72%     { opacity: 1; }
+    84%     { opacity: 0; transform: translate(170px, 80px) rotate(28deg); }
+    100%    { opacity: 0; transform: translate(170px, 80px) rotate(28deg); }
+}
+.gx-goo.gx-goo-detail { filter: url(#gx-goo-detail) drop-shadow(0 0 10px rgba(79, 110, 255, .55)); }
+.gx-goo.gx-goo-detail.is-click { filter: drop-shadow(0 0 10px rgba(79, 110, 255, .55)); }
+.gx-menu .nav-link.active { text-shadow: 0 1px 6px rgba(5, 6, 15, .65); }
+
+@media (prefers-reduced-motion: reduce) {
+    .gx-goo .gx-blob,
+    .gx-goo .gx-blob::before,
+    .gx-goo .gx-blob::after { animation: none; }
+    .gx-goo .gx-blob::after { display: none; }
+}

@@ -1,0 +1,18 @@
+.gx-has-bg {
+    position: relative;
+    isolation: isolate;
+}
+
+.gx-has-bg > .gx-bg-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.gx-has-bg > .container {
+    position: relative;
+    z-index: 1;
+}
